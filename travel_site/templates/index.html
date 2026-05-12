@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore Nepal's Destinations{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <h1>Experience the Magic of Nepal</h1>
+        <p>Elevate your spirit with breathtaking landscapes and unforgettable adventures</p>
+        <a href="#destinations" class="btn btn-custom btn-lg">
+            <i class="fas fa-compass"></i> Start Exploring
+        </a>
+    </div>
+</div>
+
+<!-- Destinations Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title" id="destinations">Popular Destinations</h2>
+        <div class="row g-4">
+            {% for destination in destinations %}
+            <div class="col-md-4 col-lg-4">
+                <div class="destination-card">
+                    {% if destination.image %}
+                    <img src="{{ destination.image.url }}" class="card-img-top" alt="{{ destination.name }}">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=250&fit=crop" class="card-img-top" alt="{{ destination.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-location-dot" style="color: var(--secondary-color);"></i> {{ destination.name }}
+                        </h5>
+                        <p class="card-text">
+                            <small><i class="fas fa-map-pin" style="color: var(--accent-color);"></i> {{ destination.location }}</small>
+                        </p>
+                        <p class="card-text" style="color: #666; font-size: 0.9rem;">
+                            {{ destination.description|truncatewords:15 }}
+                        </p>
+                        <p class="card-text">
+                            <strong>Best Season:</strong> <span style="color: var(--secondary-color);">{{ destination.best_season }}</span>
+                        </p>
+                        <a href="{% url 'detail' destination.id %}" class="btn btn-custom w-100">
+                            <i class="fas fa-arrow-right"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                    <h4>No destinations available yet</h4>
+                    <p>Check back soon for amazing travel experiences in Nepal!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5" style="background: var(--light-bg);">
+    <div class="container">
+        <h2 class="section-title">Why Choose Nepal?</h2>
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-mountain-sun"></i>
+                </div>
+                <h5 style="color: var(--primary-color); font-weight: 600;">Stunning Landscapes</h5>
+                <p>Experience breathtaking views of the Himalayas and pristine natural beauty.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h5 style="color: var(--primary-color); font-weight: 600;">Warm Hospitality</h5>
+                <p>Experience the genuine warmth and kindness of the Nepali people.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <h5 style="color: var(--primary-color); font-weight: 600;">Adventure Awaits</h5>
+                <p>From trekking to climbing, discover countless adventures in Nepal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
